@@ -1,20 +1,53 @@
-# حروف وأرقام — Hurouf wa Arqam
+# حروف وأرقام — Arabic kids app
 
-تطبيق ويب لتعليم الأطفال من ٢ إلى ٦ سنين الحروف العربية والأرقام، بصوت وتمارين وحكايات بالعامية المصرية.
+A small Arabic reading app for children aged four to six: the 28 letters, the
+numbers ١ to ١٠, and the حركات. Every screen is built so a child who cannot read
+can use it: one thing to touch, a voice, and a picture.
 
-## اللي جواه
+**Live app:** https://kids-app-eg.pages.dev  ·  **Code:** this repository.
 
-- ٢٨ حرف عربي بأشكالها الأربعة، و١٠ أرقام
-- صوت لكل حرف وكل كلمة
-- حكايات قصيرة بالعامية المصرية
-- حساب لكل طفل، ولوحة متابعة لولي الأمر (الحروف اللي محتاجة تمرين ودقايق اللعب)
-- تسجيل دخول بكود على الإيميل، وقاعدة بيانات محمية بـ Row Level Security على Supabase
-- قابل للتثبيت على شاشة الموبايل
+## Stack
 
-**التطبيق شغال هنا:** https://kids-app-eg.pages.dev
+React + TypeScript + Vite, Tailwind for styling, Supabase for content, accounts
+and progress. Hosted as a static site (Cloudflare Pages); `public/_redirects`
+keeps deep links working on a static host.
 
-## English
+## Run it
 
-A web app that teaches Arabic letters and numbers to children aged 2 to 6: Egyptian-Arabic audio for every letter and word, short stories, a real account per child, and a parent dashboard. Built with HTML, CSS and JavaScript, data and sign-in on Supabase with row-level security, deployed on Cloudflare Pages as an installable web app.
+```
+npm install
+cp .env.example .env      # then fill in the two values from Supabase
+npm run dev
+npm run build             # writes dist/
+```
 
-Live: https://kids-app-eg.pages.dev
+`.env` is not in the repository. The two values are the project URL and the
+anon (publishable) key from the Supabase dashboard, under Project Settings →
+API.
+
+## Content and data
+
+Content is data, not code: the `content` table holds letters (with their
+positional forms), numbers, and the حركات (kind `haraka`, title is the machine
+key such as `fatha`). Progress is one row per child and item in `progress`, so
+stars and done marks survive a reinstall and show on the parent dashboard.
+
+## Audio
+
+Clips are plain files under `public/audio/`, fetched only when something is
+tapped, and cached by the service worker after the first play:
+
+- `letters/01.mp3` … `28.mp3` — the letter's sound, its name, an example word
+- `words/<picture>.mp3` — the word behind a picture in the word step
+- `numbers/1.mp3` … `10.mp3` — the number, its name, a counted example
+- `examples/<picture>.mp3` — the same letter first, in the middle, last
+- `harakat/<key>.mp3` — a حركة with its name and an example
+
+The file name always matches the picture's name, so a voice and its picture
+cannot drift apart. A missing file is silence, never a fake voice.
+
+## Offline
+
+The app installs to the home screen and the service worker keeps the shell, the
+JavaScript, the CSS and any clip already played. Lesson content still comes from
+Supabase, so lists and lessons need the network.
