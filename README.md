@@ -6,6 +6,12 @@ can use it: one thing to touch, a voice, and a picture.
 
 **Live app:** https://kids-app-eg.pages.dev  ·  **Code:** this repository.
 
+<p align="center">
+  <img src="screenshots/app-home.png" width="240" alt="Home: letters, numbers and stories" />
+  <img src="screenshots/app-letters.png" width="240" alt="Letters map with progress" />
+  <img src="screenshots/app-examples.png" width="240" alt="A letter at the start and in the middle of a word" />
+</p>
+
 ## Stack
 
 React + TypeScript + Vite, Tailwind for styling, Supabase for content, accounts
